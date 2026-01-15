@@ -1,0 +1,119 @@
+#include <LiquidCrystal_I2C.h>
+#include <Servo.h>
+
+int led1 = 3;
+int led2 = 4;
+int led3 = 5;
+
+int echo = 8;
+int trig = 9;
+
+int distance;
+long duration;
+
+Servo servo1;
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+void setup(){
+	pinMode(led1, OUTPUT);
+  	pinMode(led2, OUTPUT);
+  	pinMode(led3, OUTPUT);
+  
+  	servo1.attach(6);
+  	
+  	pinMode(trig, OUTPUT);
+  	pinMode(echo, INPUT);
+  	lcd.init();
+  	lcd.backlight();
+  	lcd.setCursor(0,0);
+  	lcd.print("DEWO ROBOTIC");
+}
+
+void loop(){
+	/*digitalWrite(led1, HIGH);
+  	digitalWrite(led3, LOW);
+  	delay(300);
+  	digitalWrite(led2, HIGH);
+  	digitalWrite(led1, LOW);
+  	delay(300);
+  	digitalWrite(led3, HIGH);
+  	digitalWrite(led2, LOW);
+  	delay(300);*/
+  
+  	/*servo1.write(90);
+  	digitalWrite(led1, HIGH);
+  	digitalWrite(led2, HIGH);
+  	delay(1000);
+  	servo1.write(0);
+  	digitalWrite(led1, LOW);
+  	digitalWrite(led2, LOW);
+  	delay(1000);*/
+  
+  	/*digitalWrite(trig, LOW);
+  	delayMicroseconds(2);
+  	digitalWrite(trig, HIGH);
+  	delayMicroseconds(10);
+  
+  	duration = pulseIn(echo, HIGH);
+  	distance = duration * 0.034/2;
+  	
+    if(distance <= 50){
+      	lcd.clear();
+      	lcd.setCursor(0,0);
+      	lcd.print("Dewo Robotic");
+		digitalWrite(led1, HIGH);
+      	digitalWrite(led2, HIGH);
+      	digitalWrite(led3, LOW);
+      	servo1.write(90);
+    }else if(distance > 50){
+      	lcd.clear();
+      	lcd.setCursor(0,0);
+      	lcd.print("Jaya Juara");
+    	digitalWrite(led1, LOW);
+      	digitalWrite(led2, LOW);
+      	digitalWrite(led3, HIGH);
+      	servo1.write(0);
+    }*/
+  
+  	digitalWrite(trig, LOW);
+  	delayMicroseconds(2);
+  	digitalWrite(trig, HIGH);
+  	delayMicroseconds(10);
+  
+  	duration = pulseIn(echo, HIGH);
+  	distance = duration * 0.034/2;
+  	if(distance != 0){
+      if(distance > 20){
+        servo1.write(0);
+        digitalWrite(led1, HIGH);
+        digitalWrite(led2, LOW);
+        digitalWrite(led3, LOW);
+        lcd.clear();
+        lcd.setCursor(0,0);
+        lcd.print("Tidak Ada");
+        lcd.setCursor(0,1);
+        lcd.print("Kendaraan");
+      }else if(distance <= 20){
+        servo1.write(0);
+        digitalWrite(led1, LOW);
+        digitalWrite(led2, HIGH);
+        digitalWrite(led3, LOW);
+        lcd.clear();
+        lcd.setCursor(0,0);
+        lcd.print("Kendaraan");
+        lcd.setCursor(0,1);
+        lcd.print("Terdeteksi");
+        delay(5000);
+
+        servo1.write(90);
+        digitalWrite(led1, LOW);
+        digitalWrite(led2, LOW);
+        digitalWrite(led3, HIGH);
+        lcd.clear();
+        lcd.setCursor(0,0);
+        lcd.print("Silahkan Masuk");
+        delay(5000);
+      }	
+    }
+}
